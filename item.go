@@ -44,10 +44,11 @@ type Item struct {
 	ISubtitle          string `xml:"itunes:subtitle,omitempty"`
 	ISummary           *ISummary
 	IImage             *IImage
-	IDuration          string `xml:"itunes:duration,omitempty"`
-	IExplicit          string `xml:"itunes:explicit,omitempty"`
-	IIsClosedCaptioned string `xml:"itunes:isClosedCaptioned,omitempty"`
-	IOrder             string `xml:"itunes:order,omitempty"`
+	IDuration          string        `xml:"itunes:duration,omitempty"`
+	IExplicit          string        `xml:"itunes:explicit,omitempty"`
+	IIsClosedCaptioned string        `xml:"itunes:isClosedCaptioned,omitempty"`
+	IOrder             string        `xml:"itunes:order,omitempty"`
+	MediaContent       *MediaContent `xml:"media:content,omitempty"`
 }
 
 // AddEnclosure adds the downloadable asset to the podcast Item.
@@ -134,6 +135,16 @@ var parseDuration = func(duration int64) string {
 
 	// M:SS
 	return fmt.Sprintf("%d:%02d", m, s)
+}
+
+// MediaContent represents a Media RSS <media:content> entry.
+type MediaContent struct {
+	XMLName   xml.Name `xml:"media:content"`
+	URL       string   `xml:"url,attr"`
+	Type      string   `xml:"type,attr,omitempty"`
+	Medium    string   `xml:"medium,attr,omitempty"`
+	IsDefault string   `xml:"isDefault,attr,omitempty"`
+	FileSize  int64    `xml:"fileSize,attr,omitempty"`
 }
 
 var parseDateRFC1123Z = func(t *time.Time) string {
